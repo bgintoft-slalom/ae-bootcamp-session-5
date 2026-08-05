@@ -67,19 +67,27 @@ export class TodoPage {
   }
   
   /**
-   * Edit a todo item (if edit functionality exists)
+   * Edit a todo item
    * @param {string} oldText - Current todo text
    * @param {string} newText - New todo text
    */
   async editTodo(oldText, newText) {
     const todo = this.getTodoByText(oldText);
-    // Double-click to enter edit mode (common pattern)
-    await todo.dblclick();
+    const container = todo.locator('..');
     
-    // Find the edit input and update text
-    const editInput = this.page.getByRole('textbox', { name: /edit/i });
+    // Click the edit button
+    const editBtn = container.getByRole('button', { name: /edit todo/i });
+    await editBtn.click();
+    
+    // Wait for edit input to appear and find it within the list
+    await this.page.waitForTimeout(200);
+    const editInput = this.todoList.getByRole('textbox').first();
+    await editInput.clear();
     await editInput.fill(newText);
-    await editInput.press('Enter');
+    
+    // Click Save button
+    const saveBtn = this.page.getByRole('button', { name: /save/i });
+    await saveBtn.click();
     
     // Wait for updated text to appear
     await this.page.waitForSelector(`text=${newText}`, { timeout: 5000 });
@@ -111,6 +119,6 @@ export class TodoPage {
    * @returns {Locator} Error message element
    */
   getErrorMessage() {
-    return this.page.getByText(/error/i);
+    return this.page.getByText(/failed to/i);
   }
 }
