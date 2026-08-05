@@ -45,7 +45,8 @@ function App() {
   const queryClient = useQueryClient();
 
   // Fetch todos using React Query
-  const { data: todos = [], isLoading } = useTodos();
+  const { data, isLoading } = useTodos();
+  const todos = data ?? []; // Handle null/undefined - ensures todos is always an array
 
   // Mutation for adding a new todo
   const addTodoMutation = useMutation({

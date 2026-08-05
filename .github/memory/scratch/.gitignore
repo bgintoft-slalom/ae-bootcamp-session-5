@@ -1,0 +1,3 @@
+# Ignore all files in scratch/ directory
+# This keeps work-in-progress notes local and prevents accidental commits
+*
